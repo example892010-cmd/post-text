@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aniflix-post-maker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: CHANNEL_ID
+        value: ""
+      - key: DB_PATH
+        value: data/post_maker.sqlite3
